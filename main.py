@@ -42,7 +42,6 @@ def get_number_input(prompt, min_value=None, max_value=None):
         except ValueError:
             print("✗ Invalid number. Please try again.")
 
-# STEP 1: Read Player Data from File
 def read_player_data(filename):
     """
     Read player data from a text file into a list of lines.
@@ -53,16 +52,13 @@ def read_player_data(filename):
     Returns:
         List of lines from the file (without newline characters)
     """
-    # TODO: STEP #1: Write the read_player_data function
-    # Create an empty list called 'lines'
-    # Open the file in read mode using 'with open(filename, 'r') as file:'
-    # Loop through each line in the file with 'for line in file:'
-    # Strip the newline and append to the list
-    # Return the lines list
-    pass
+    lines = []
+    with open(filename, 'r') as file:
+        for line in file:
+            lines.append(line.strip())
+    return lines
 
 
-# STEP 2: Find Values in Player Data
 def find_value(lines, key):
     """
     Search for a specific key in the data and return its value.
@@ -74,16 +70,13 @@ def find_value(lines, key):
     Returns:
         The value as a string, or None if not found
     """
-    # TODO: STEP #2: Write the find_value function
-    # Loop through each line in the lines list
-    # Check if the key is in the line using the 'in' operator
-    # If found, split the line on ": " to separate key and value
-    # Return the value (second part after splitting)
-    # If not found after checking all lines, return None
-    pass
+    for line in lines:
+        if key in line:
+            value = line.split(": ")[1]
+            return value
+    return None
 
 
-# STEP 3: Display Player Inventory
 def display_inventory(lines):
     """
     Display the player's inventory items.
@@ -91,20 +84,17 @@ def display_inventory(lines):
     Args:
         lines: List of player data lines
     """
-    # TODO: STEP #3: Write the display_inventory function
-    # Print the header "\nInventory:"
-    # Loop through all lines
-    # Look for lines containing both "Inventory" and ".id:"
-    # For each inventory item:
-    #   - Extract the slot number using .split(".")
-    #   - Extract the item ID by splitting on ": "
-    #   - Use find_value() to get the count for that slot
-    #   - Clean up the item ID by removing "minecraft:" prefix
-    #   - Print in format: "  Slot {slot} - {item_id} x {count}"
-    pass
+    print("\nInventory:")
+    for line in lines:
+        if "Inventory" in line and ".id:" in line:
+            slot = line.split(".")[1]
+            item_id = line.split(": ")[1].split("minecraft:")[1]
 
+            count_key = f"Inventory.{slot}.count"
+            count = find_value(lines, count_key)
 
-# STEP 4: Display All Player Stats
+            print(f"Slot {slot} - {item_id} x {count}")
+
 def display_current_stats(lines):
     """
     Display the current player statistics in a readable format.
@@ -112,14 +102,16 @@ def display_current_stats(lines):
     Args:
         lines: List of player data lines
     """
-    # TODO: STEP #4: Write the display_current_stats function
-    # Print header: "\n" + "=" * 50 and "CURRENT PLAYER STATS"
-    # Use find_value() to get: Health, foodLevel, XpLevel
-    # Use find_value() to get position: Pos.0, Pos.1, Pos.2
-    # Print all the stats with labels
-    # Call display_inventory(lines) to show the inventory
-    # Print footer: "=" * 50
-    pass
+    print("\n" + "=" * 50)
+    print("CURRENT PLAYER STATS")
+    print("=" * 50)
+
+    for key in ["Health", "foodLevel", "XpLevel"]:
+        print(f"{key}: {find_value(lines, key)}")
+    print(f"X: {find_value(lines, "Pos.0")}")
+    print(f"Y: {find_value(lines, "Pos.1")}")
+    print(f"Z: {find_value(lines, "Pos.2")}")
+    display_inventory(lines)
 
 
 # ============================================================================

@@ -6,7 +6,7 @@ Dimension: minecraft:overworld
 FallDistance: 0.0
 FallFlying: 0
 Fire: -20
-Health: 20.0
+Health: 20
 HurtByTimestamp: 0
 HurtTime: 0
 Inventory.0.Slot: 0
